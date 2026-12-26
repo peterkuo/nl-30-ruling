@@ -45,3 +45,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nl-30-ruling
 ## 已知限制與下一步
 - 不含雇員退休金提撥（pensioenpremie）、健保（Zvw）與 Box 2/3 資產，亦不含 2023 年 12 月前適用者之過渡條款個別認定。
 - 下一步由 GH 發布員統一建倉、推送、啟用 Pages 與投遞 `directory-queue`；日後轉正式版（移除 `Beta`）前須補齊 18 語系 UI（或登記正式豁免）並通過 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T21:04:36.596Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/nl-30-ruling（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/nl-30-ruling/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs nl-30-ruling --sync --queue` 投遞至 `webApps` 待合批收錄。
