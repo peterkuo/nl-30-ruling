@@ -83,7 +83,8 @@ const messages = {
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
-    "summaryTemplate": "NL 30% Ruling Net Calc ({regime}, {tier})\nGross: {gross}/yr\nNet with ruling: {net}/yr ({netMo}/mo)\nAnnual tax boost: +{boost}/yr (+{boostMo}/mo)\nTax-free allowance: {allowance} ({effPct}%)"
+    "summaryTemplate": "NL 30% Ruling Net Calc ({regime}, {tier})\nGross: {gross}/yr\nNet with ruling: {net}/yr ({netMo}/mo)\nAnnual tax boost: +{boost}/yr (+{boostMo}/mo)\nTax-free allowance: {allowance} ({effPct}%)",
+    "shareApp": "Share this app"
   },
   "nl": {
     "name": "Nederlands",
@@ -165,7 +166,8 @@ const messages = {
     "latest": "Al up-to-date.",
     "updated": "Update opgeslagen. Wordt toegepast bij de volgende start.",
     "updateFailed": "Bijwerken mislukt. Probeer het online opnieuw.",
-    "summaryTemplate": "NL 30%-regeling Netto Calc ({regime}, {tier})\nBruto: {gross}/jr\nNetto met regeling: {net}/jr ({netMo}/mnd)\nJaarlijks nettovoordeel: +{boost}/jr (+{boostMo}/mnd)\nBelastingvrije vergoeding: {allowance} ({effPct}%)"
+    "summaryTemplate": "NL 30%-regeling Netto Calc ({regime}, {tier})\nBruto: {gross}/jr\nNetto met regeling: {net}/jr ({netMo}/mnd)\nJaarlijks nettovoordeel: +{boost}/jr (+{boostMo}/mnd)\nBelastingvrije vergoeding: {allowance} ({effPct}%)",
+    "shareApp": "Deel deze app"
   }
 };
 
