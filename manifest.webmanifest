@@ -1,22 +1,29 @@
 {
   "name": "NL 30% Ruling Net Calc",
   "short_name": "NL 30% Ruling",
-  "lang": "en",
-  "start_url": "./",
+  "description": "Calculate Netherlands 2026 30%-regeling tax-free allowance (and 2027 27% preview), €48,013 / €36,497 salary norms, partial ruling floor, €262,000 WNT Balkenendenorm cap, and Box 1 net take-home pay offline.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#1f4568",
   "icons": [
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "./icons/app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

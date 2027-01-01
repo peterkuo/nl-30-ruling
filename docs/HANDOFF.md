@@ -55,3 +55,8 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nl-30-ruling
 - **公關佇列**：已透過 `publish-app.mjs nl-30-ruling --sync --queue` 投遞至 `webApps` 待合批收錄。
 
 - 2026-12-27 (v002): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
+
+## v004 T3-LOW 法規修復與 `calculator-kit v1.2` 升級（2027-01-01）
+- **測試範圍設定**：[tools/test-profile.json](../tools/test-profile.json)（已確認 `v004`）。
+- **法規規格書**：[docs/LAW-SPEC.md](./LAW-SPEC.md)（狀態 `R0-VERIFIED`，Section 5 歸零）。
+- **關鍵修復**：修正 2026 部分 30% 減稅下限多加 €1 之誤差（€60,000 標準年薪免稅額正確為 `€11,987.00`、應稅薪資 `€48,013.00`），升級至 `calculator-kit v1.2`（`v1.1.0-shell`）單一真相源 `tools/calculator-kit/descriptor.json`（BigInt 整數歐分 `HALF_UP`），補齊 34 組獨立手算 Oracle、`en` / `nl` / `zh-TW` 三語介面與 CSV/A4 列印。

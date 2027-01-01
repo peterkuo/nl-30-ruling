@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v004",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "荷蘭 2026 30%-regeling 外派減稅免稅額（標準門檻 €48,013／30 歲以下碩士 €36,497、部分適用下限、WNT Balkenendenorm €262,000 上限最大 €78,600、2027 年 27% 過渡比較）與 Box 1 實領年薪之英／荷／繁中桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "nl-30-ruling-2026",
+      "name": "輸入年度總薪資（含 8% 假期津貼）、是否為 30 歲以下碩士及適用費率（2026 30%／2027 27% 模擬），即時試算免稅津貼、應稅薪資、WNT 上限、Box 1 淨實領與年節稅額並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "觸控目標 ≥ 44px，首屏即見 3 項核心指標（免稅額、預估年實領、年節稅效益）與完整明細",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "外派人士於手機快速核對 2026 薪資門檻（€48,013／€36,497）、部分適用與 WNT €262,000 上限"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 36px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 桌機雙欄清晰檢視，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 Belastingdienst 2026 30%-regeling 門檻、Box 1 淨實領並匯出 CSV 或列印 A4 存檔"
+        }
+      ]
+    }
+  ]
+}

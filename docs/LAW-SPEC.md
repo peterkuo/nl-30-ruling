@@ -7,7 +7,7 @@
 - **Active Law Window**: `2026-01-01` to `2026-12-31`
 - **Review Due (`reviewDue`)**: `2027-01-15`
 - **Currency & Rounding**: EUR (€); rounded half-up to 2 decimal places (`r2`).
-- **R0 Status**: `DRAFT`
+- **R0 Status**: `R0-VERIFIED`
 
 ## 2. Official Primary Sources
 | ID | Authority | Document / Page | Official URL |
@@ -51,10 +51,11 @@ else:
 5. **Case 5 (Above WNT cap at €300,000 -> capped at 30% × €262,000 = €78,600 tax-free, €221,400 taxable)**: `grossAnnualSalaryEur=300000, under30WithMasters=false, eligible=true, taxFreeAllowanceEur=78600, taxableSalaryEur=221400` (S1, S2).
 
 ## 5. Uncertainties & Open Questions
-- Runtime discrepancy (`MISMATCH`, `LOW`): `calc.js` (`RULING_REGIMES['2026']`: `30%`, `€48,013` / `€36,497`, `€262,000` WNT cap) matches Cases 1, 3, 4, and 5 exactly, but Case 2 (`€60,000` standard partial 30%) diverges by `€1` (`allowance=11986`, `taxableWithRuling=48014` vs `€11,987` / `€48,013`) because `calc.js:108` sets `minimum = threshold + 1` (`€48,014`).
+- None.
 
 ## 6. Change Verification Gate Log
 | Date | Verified By | Status | Summary | Sources Checked |
 |---|---|---|---|---|
 | 2026-12-31 | codex-law-backfill | `verified-enacted-in-force` | Verified Netherlands 2026 30%-regeling (€48,013 / €36,497 norms, partial cap, €262,000 WNT cap -> €78,600 max) across 5 independent spot checks before runtime audit. | S1, S2 |
 | 2026-12-31 | R0 Auditor P2-T3-B9 DK-NL | `implementation-bug` | MISMATCH (LOW): calc.js matches 2026 norms and Cases 1/3/4/5, but line 108 sets minimum = threshold + 1 (€48,014), causing €1 delta on Case 2 partial 30%. | S1, S2 |
+| 2027-01-01 | T3-LOW #36 Remediation | `verified-enacted-in-force` | Upgraded to calculator-kit v1.2 (v1.1.0-shell) with exact BigInt integer-cent HALF_UP descriptor; fixed Case 2 partial 30% floor (€60,000 -> €11,987 tax-free, €48,013 taxable); verified 34 independent Oracles & 8/8 hard gates. | S1, S2 |

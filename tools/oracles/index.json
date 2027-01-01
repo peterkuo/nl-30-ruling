@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nl-30-ruling",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "85,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "200000000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "48013.00",
+          4801300
+        ],
+        [
+          "60000.00",
+          6000000
+        ],
+        [
+          "262000.00",
+          26200000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "85000.123",
+          null
+        ]
+      ],
+      "basis": "NL-EUR-SALARY: Strict non-negative EUR annual gross salary parser (0.00..2000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+    },
+    "fields": {
+      "grossAnnualSalaryField": {
+        "field": "grossAnnualSalaryEur",
+        "outputId": "taxFreeAllowanceEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "100000.00",
+          3000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "2000000.01",
+            null
+          ],
+          [
+            "85,000.00",
+            null
+          ],
+          [
+            "85000.123",
+            null
+          ]
+        ],
+        "basis": "Annual gross employment salary in EUR (0.00..2000000.00, ungrouped, <=2dp)"
+      },
+      "under30WithMastersField": {
+        "field": "under30WithMasters",
+        "outputId": "salaryNormEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "true",
+          3649700
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "1",
+            null
+          ]
+        ],
+        "basis": "Under-30 qualifying Master's flag (false -> €48,013 norm; true -> €36,497 norm)"
+      },
+      "rulingRatePctField": {
+        "field": "rulingRatePct",
+        "outputId": "taxFreeAllowanceEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "27",
+          2295000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "25",
+            null
+          ],
+          [
+            "35",
+            null
+          ]
+        ],
+        "basis": "Statutory ruling percentage enum (30 for 2026 in-force; 27 for 2027 step-down preview)"
+      }
+    },
+    "boundaries": {
+      "standardNormCliff": {
+        "field": "grossAnnualSalaryEur",
+        "outputId": "taxFreeAllowanceEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "48012.99",
+          0
+        ],
+        "at": [
+          "48013.00",
+          0
+        ],
+        "after": [
+          "48013.01",
+          1
+        ],
+        "basis": "2026 Belastingdienst standard taxable salary norm cliff at €48,013.00: <= €48,013.00 is ineligible (€0.00); €48,013.01 yields €0.01 partial allowance"
+      },
+      "wntCapCliff": {
+        "field": "grossAnnualSalaryEur",
+        "outputId": "taxFreeAllowanceEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "261999.00",
+          7859970
+        ],
+        "at": [
+          "262000.00",
+          7860000
+        ],
+        "after": [
+          "262001.00",
+          7860000
+        ],
+        "basis": "2026 WNT Balkenendenorm salary cap at €262,000.00: max 30% tax-free allowance plateaus at €78,600.00"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "85000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "salaryNormEur": 4801300,
+        "wntCapEur": 26200000,
+        "taxFreeAllowanceEur": 2550000,
+        "taxableSalaryEur": 5950000,
+        "isPartialRuling": false,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 3000,
+        "max5YearTaxFreeEur": 12750000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Default: Standard €85,000.00 gross at 30% — 30% * 85,000 = 25,500; taxable = 59,500 >= 48,013 norm; 5yr = 127,500"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "48000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": false,
+        "salaryNormEur": 4801300,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 4800000,
+        "isPartialRuling": false,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 0,
+        "annualTaxBoostEur": 0
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Standard €48,000.00 <= €48,013 norm -> ineligible — 48,000 <= 48,013 -> ineligible, €0 allowance, €48,000 taxable"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "60000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "salaryNormEur": 4801300,
+        "taxFreeAllowanceEur": 1198700,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": true,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 1998
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2 (Section 5 Counterexample): Standard partial 30% at €60,000.00 — 60,000 - 48,013 = 11,987 tax-free (not 11,986); taxable stays at exact 48,013 norm"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "100000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "salaryNormEur": 4801300,
+        "taxFreeAllowanceEur": 3000000,
+        "taxableSalaryEur": 7000000,
+        "isPartialRuling": false,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 3000,
+        "max5YearTaxFreeEur": 15000000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Standard full 30% at €100,000.00 — 30% * 100,000 = 30,000 tax-free; 70,000 taxable >= 48,013"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "55000.00",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "salaryNormEur": 3649700,
+        "taxFreeAllowanceEur": 1650000,
+        "taxableSalaryEur": 3850000,
+        "isPartialRuling": false,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 3000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Under-30 Master's full 30% at €55,000.00 — 30% * 55,000 = 16,500 tax-free; 38,500 taxable >= 36,497 under-30 norm"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "300000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "wntCapEur": 26200000,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 22140000,
+        "isPartialRuling": false,
+        "isWntCapped": true,
+        "effectiveRulingRateBps": 2620,
+        "max5YearTaxFreeEur": 39300000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Above WNT cap at €300,000.00 — 30% * 262,000 WNT cap = 78,600 tax-free; 300,000 - 78,600 = 221,400 taxable"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "48012.99",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": false,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 4801299,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Standard 1 cent below norm €48,012.99 — 48,012.99 <= 48,013.00 -> ineligible"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "48013.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": false,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Standard exact norm €48,013.00 — 48,013.00 <= 48,013.00 -> ineligible, €0 allowance"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "48013.01",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": true,
+        "isWntCapped": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Standard 1 cent above norm €48,013.01 — 48,013.01 - 48,013.00 = €0.01 partial allowance"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "48014.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 100,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": true,
+        "isWntCapped": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Standard €1 above norm €48,014.00 — 48,014.00 - 48,013.00 = €1.00 partial allowance"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "68589.99",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 2057699,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": true,
+        "isWntCapped": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Standard 1 cent below full 30% crossover €68,589.99 — raw30=20,577.00 > excess=20,576.99 -> partial allowance €20,576.99"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "68590.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 2057700,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": false,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 3000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Standard exact full 30% crossover €68,590.00 — 30% * 68,590 = 20,577; taxable = 48,013 exact; full 30%"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "36496.99",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": false,
+        "salaryNormEur": 3649700,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 3649699
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Under-30 Master's 1 cent below norm €36,496.99 — 36,496.99 <= 36,497.00 -> ineligible"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "36497.00",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": false,
+        "salaryNormEur": 3649700,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 3649700
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Under-30 Master's exact norm €36,497.00 — 36,497.00 <= 36,497.00 -> ineligible"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "36497.01",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1,
+        "taxableSalaryEur": 3649700,
+        "isPartialRuling": true
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Under-30 Master's 1 cent above norm €36,497.01 — 36,497.01 - 36,497.00 = €0.01 partial allowance"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "45000.00",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 850300,
+        "taxableSalaryEur": 3649700,
+        "isPartialRuling": true,
+        "isWntCapped": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Under-30 Master's partial ruling at €45,000.00 — 45,000 - 36,497 = 8,503 partial allowance"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "52138.57",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1564157,
+        "taxableSalaryEur": 3649700,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Under-30 Master's full 30% crossover €52,138.57 — raw30=round(5213857*0.30)=1564157 == excess=1564157 -> full 30%"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "52138.56",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1564156,
+        "taxableSalaryEur": 3649700,
+        "isPartialRuling": true
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Under-30 Master's 1 cent below full 30% €52,138.56 — raw30=1564157 > excess=1564156 -> partial ruling"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "261999.99",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 18339999,
+        "isWntCapped": false,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: 1 cent below WNT cap €261,999.99 — round(26199999*0.30)=7860000; gross <= 262,000 so isWntCapped=false"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "262000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 18340000,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 3000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: Exact WNT cap €262,000.00 — 30% * 262,000 = 78,600; exact cap boundary not exceeded"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "262000.01",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 18340001,
+        "isWntCapped": true,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "CLIFF: 1 cent above WNT cap €262,000.01 — 262,000.01 > 262,000.00 -> WNT capped at €78,600.00"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "500000.00",
+        "under30WithMasters": "true",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 42140000,
+        "isWntCapped": true,
+        "effectiveRulingRateBps": 1572
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "High earner Under-30 Master's €500,000.00 (WNT capped) — WNT cap applies equally to under-30 Master's: max €78,600.00 (15.72%)"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "100000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "27"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 2700000,
+        "taxableSalaryEur": 7300000,
+        "isPartialRuling": false,
+        "isWntCapped": false,
+        "effectiveRulingRateBps": 2700
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "2027 Preview (27%): Standard full 27% at €100,000.00 — 27% * 100,000 = 27,000 tax-free; 73,000 taxable"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "60000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "27"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1198700,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": true
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "2027 Preview (27%): Standard partial at €60,000.00 — 27%*60k=16,200 > excess=11,987 -> partial €11,987"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "65771.23",
+        "under30WithMasters": "false",
+        "rulingRatePct": "27"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1775823,
+        "taxableSalaryEur": 4801300,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "2027 Preview (27%): Exact full 27% crossover €65,771.23 — round(6577123*0.27)=1775823 == excess=1775823 -> full 27%"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "300000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "27"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7074000,
+        "taxableSalaryEur": 22926000,
+        "isWntCapped": true,
+        "effectiveRulingRateBps": 2358
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "2027 Preview (27%): WNT cap at €300,000.00 — 27% * 262,000 WNT cap = 70,740.00 tax-free"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "55000.00",
+        "under30WithMasters": "true",
+        "rulingRatePct": "27"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 1485000,
+        "taxableSalaryEur": 4015000,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "2027 Preview (27%): Under-30 Master's full 27% at €55,000.00 — 27% * 55,000 = 14,850 tax-free; 40,150 taxable >= 36,497"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "48013.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "27"
+      },
+      "expected": {
+        "eligible": false,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 4801300
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "2027 Preview (27%): Standard exact norm €48,013.00 ineligible — 48,013 <= 48,013 -> €0 allowance under 27% too"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "0.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": false,
+        "taxFreeAllowanceEur": 0,
+        "taxableSalaryEur": 0,
+        "effectiveRulingRateBps": 0,
+        "box1TaxWithRulingEur": 0,
+        "annualNetWithRulingEur": 0,
+        "annualTaxBoostEur": 0
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Edge: Zero gross salary €0.00 — Zero salary produces €0 across all outputs cleanly"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "70000.05",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 2100002,
+        "taxableSalaryEur": 4900003,
+        "isPartialRuling": false
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Rounding HALF_UP tie: €70,000.05 at 30% — 7000005 * 30 / 100 = 2100001.5 -> HALF_UP rounds to 2100002 cents (€21,000.02)"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "1000000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 92140000,
+        "isWntCapped": true,
+        "effectiveRulingRateBps": 786,
+        "max5YearTaxFreeEur": 39300000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "High salary €1,000,000.00 (WNT capped) — Max €78,600/yr = 7.86% effective; 5yr max €393,000"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "2000000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 7860000,
+        "taxableSalaryEur": 192140000,
+        "isWntCapped": true,
+        "effectiveRulingRateBps": 393
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Max supported salary €2,000,000.00 (WNT capped) — Upper input limit €2M evaluates cleanly without overflow"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-01-01",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "100000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 3000000,
+        "taxableSalaryEur": 7000000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Active window start boundary 2026-01-01 (€100,000.00) — First valid day of 2026 active law window"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "nl-30-ruling-2026",
+      "input": {
+        "grossAnnualSalaryEur": "100000.00",
+        "under30WithMasters": "false",
+        "rulingRatePct": "30"
+      },
+      "expected": {
+        "eligible": true,
+        "taxFreeAllowanceEur": 3000000,
+        "taxableSalaryEur": 7000000
+      },
+      "sourceRefs": [
+        "https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen"
+      ],
+      "derivation": [
+        "Active window end boundary 2026-12-31 (€100,000.00) — Last valid day of 2026 active law window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "85,000.00",
+      null
+    ],
+    "min": "0",
+    "max": "200000000",
+    "extra": [
+      [
+        "0",
+        0
+      ],
+      [
+        "48013.00",
+        4801300
+      ],
+      [
+        "60000.00",
+        6000000
+      ],
+      [
+        "262000.00",
+        26200000
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "85000.123",
+        null
+      ]
+    ],
+    "basis": "NL-EUR-SALARY: Strict non-negative EUR annual gross salary parser (0.00..2000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "grossAnnualSalaryField": {
+      "field": "grossAnnualSalaryEur",
+      "outputId": "taxFreeAllowanceEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "100000.00",
+        3000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "2000000.01",
+          null
+        ],
+        [
+          "85,000.00",
+          null
+        ],
+        [
+          "85000.123",
+          null
+        ]
+      ],
+      "basis": "Annual gross employment salary in EUR (0.00..2000000.00, ungrouped, <=2dp)"
+    },
+    "under30WithMastersField": {
+      "field": "under30WithMasters",
+      "outputId": "salaryNormEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "true",
+        3649700
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "yes",
+          null
+        ],
+        [
+          "1",
+          null
+        ]
+      ],
+      "basis": "Under-30 qualifying Master's flag (false -> €48,013 norm; true -> €36,497 norm)"
+    },
+    "rulingRatePctField": {
+      "field": "rulingRatePct",
+      "outputId": "taxFreeAllowanceEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "27",
+        2295000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "25",
+          null
+        ],
+        [
+          "35",
+          null
+        ]
+      ],
+      "basis": "Statutory ruling percentage enum (30 for 2026 in-force; 27 for 2027 step-down preview)"
+    }
+  },
+  "boundaries": {
+    "standardNormCliff": {
+      "field": "grossAnnualSalaryEur",
+      "outputId": "taxFreeAllowanceEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "48012.99",
+        0
+      ],
+      "at": [
+        "48013.00",
+        0
+      ],
+      "after": [
+        "48013.01",
+        1
+      ],
+      "basis": "2026 Belastingdienst standard taxable salary norm cliff at €48,013.00: <= €48,013.00 is ineligible (€0.00); €48,013.01 yields €0.01 partial allowance"
+    },
+    "wntCapCliff": {
+      "field": "grossAnnualSalaryEur",
+      "outputId": "taxFreeAllowanceEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "261999.00",
+        7859970
+      ],
+      "at": [
+        "262000.00",
+        7860000
+      ],
+      "after": [
+        "262001.00",
+        7860000
+      ],
+      "basis": "2026 WNT Balkenendenorm salary cap at €262,000.00: max 30% tax-free allowance plateaus at €78,600.00"
+    }
+  }
+}

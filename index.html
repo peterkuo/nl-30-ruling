@@ -1,212 +1,214 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="NL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="NL 30% Ruling Net Calc — calculate Dutch 30% / 27% expat ruling net take-home pay, salary threshold eligibility, and WNT Balkenende cap offline.">
+  <meta name="theme-color" content="#1f4568">
+  <meta name="description" content="Calculate Netherlands 2026 30%-regeling tax-free allowance (and 2027 27% preview), €48,013 / €36,497 salary norms, partial ruling floor, €262,000 WNT Balkenendenorm cap, and Box 1 net take-home pay offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NL 30% Ruling Net Calc">
-  <meta property="og:description" content="Calculate Dutch 30% / 27% expat ruling net take-home pay, threshold eligibility, and WNT Balkenende cap offline.">
-  <title>NL 30% Ruling Net Calc</title>
+  <meta property="og:title" content="NL 30% Ruling Net Calc (2026)">
+  <meta property="og:description" content="Offline calculator for Netherlands 2026 30%-regeling (€48,013 / €36,497 norms, partial cap, €262,000 WNT ceiling, 2027 27% preview) and Box 1 net salary.">
+  <title>NL 30% Ruling Net Calc (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
-  <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle">NL 30% Ruling Net Calc</strong>
-          <span class="region-badge" data-text="regionBadge">NL Only</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M7 9h10M7 12h10M7 15h6" fill="none"></path>
+          </svg>
+          <strong data-text="appName">NL 30% Ruling Net Calc</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">Belastingdienst 2026 · €48,013 / €36,497 Norm · WNT Cap €262,000</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="nl">NL</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="nl-30-ruling-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
       </div>
     </header>
 
-    <section class="card hero-card" aria-live="polite">
-      <div class="hero-head">
-        <span class="label" data-text="heroLabel">Estimated annual net take-home</span>
-        <span id="statusPill" class="status-pill" data-status="full">Full 30% ruling</span>
-      </div>
-      <div class="hero-metric">
-        <output id="annualNetValue" dir="ltr">€0</output>
-        <span id="monthlyNetValue" class="sub-metric" dir="ltr">€0 / mo</span>
-      </div>
-      <div class="boost-strip">
-        <div class="boost-cell">
-          <span class="muted" data-text="boostLabel">Annual net tax boost vs. no ruling</span>
-          <div class="boost-nums">
-            <strong id="boostValue" class="num accent-text" dir="ltr">+€0</strong>
-            <span id="boostMonthly" class="muted num" dir="ltr">+€0 / mo</span>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">NL 2026 30%-Regeling: Norm €48,013 (€36,497 Under-30 MSc) · WNT Cap €262,000 (Max €78,600) · 27% from 2027</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="30% Ruling Summary">
+      <div class="ms-item"><span data-text="msTaxFree">Tax-Free / yr</span><strong id="msTaxFreeVal">€25,500.00</strong></div>
+      <div class="ms-item"><span data-text="msAnnualNet">Net Pay / yr</span><strong id="msAnnualNetVal">€69,345.87</strong></div>
+      <div class="ms-item"><span data-text="msBoost">Tax Boost / yr</span><strong id="msBoostVal">+€13,233.48</strong></div>
+    </section>
+
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Salary, Eligibility &amp; Rate (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="partial60k" data-text="presetPartial60k">€60k Partial</button>
+          <button type="button" class="chip" data-preset="standard100k" data-text="presetStandard100k">€100k Full 30%</button>
+          <button type="button" class="chip" data-preset="under30Masters55k" data-text="presetUnder3055k">€55k Under-30 MSc</button>
+          <button type="button" class="chip" data-preset="wntCap300k" data-text="presetWnt300k">€300k WNT Cap</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="grossAnnualSalaryEur" data-text="lblGross">Gross Annual Salary (EUR, incl. 8% holiday pay)</label>
+            <input id="grossAnnualSalaryEur" name="grossAnnualSalaryEur" type="text" inputmode="decimal" autocomplete="off" value="85000.00">
+            <small class="hint" data-text="hintGross">Total annual gross employment salary in EUR (0.00–2,000,000.00, ungrouped). Full 30% starts at €68,590.00 (standard) or €52,138.57 (Under-30 MSc).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="under30WithMasters" data-text="lblUnder30">2026 Salary Norm Category</label>
+            <select id="under30WithMasters" name="under30WithMasters">
+              <option value="false" data-text="optStandard" selected>Standard (age ≥ 30 or no qualifying Master's) — €48,013 norm</option>
+              <option value="true" data-text="optUnder30">Under 30 with qualifying Master's degree — €36,497 norm</option>
+            </select>
+            <small class="hint" data-text="hintUnder30">Taxable salary after the ruling cannot drop below the Belastingdienst statutory norm (partial ruling applies in between).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="rulingRatePct" data-text="lblRate">Ruling Percentage</label>
+            <select id="rulingRatePct" name="rulingRatePct">
+              <option value="30" data-text="optRate30" selected>30% — 2026 Statutory Rate (in force)</option>
+              <option value="27" data-text="optRate27">27% — 2027 Step-Down Preview</option>
+            </select>
+            <small class="hint" data-text="hintRate">Under Belastingplan 2025/2026, the rate remains 30% through 2026 and steps down to 27% from 1 Jan 2027 (max 5 years).</small>
           </div>
         </div>
-        <div class="boost-cell">
-          <span class="muted" data-text="allowanceLabel">Tax-free ruling allowance</span>
-          <strong id="allowanceMeta" class="num" dir="ltr">30.0% · €0</strong>
-        </div>
-      </div>
-      <p id="thresholdInfo" class="threshold-note"></p>
-    </section>
 
-    <section class="card controls-card">
-      <div class="field">
-        <span class="label" data-text="regimeLabel">Tax year &amp; ruling rate</span>
-        <div class="mode-row" role="group">
-          <button type="button" class="mode-btn" data-regime="2026" data-text="regime2026">2026 · 30% cap</button>
-          <button type="button" class="mode-btn" data-regime="2027" data-text="regime2027">2027 · 27% step-down</button>
-          <button type="button" class="mode-btn" data-regime="2025" data-text="regime2025">2025 · 30% cap</button>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="field">
-        <span class="label" data-text="tierLabel">Salary threshold category</span>
-        <div class="tier-row" role="group">
-          <button type="button" class="mode-btn" data-tier="standard" id="tierStandardBtn">Standard</button>
-          <button type="button" class="mode-btn" data-tier="under30" id="tierUnder30Btn">Under 30 + Master's</button>
-          <button type="button" class="mode-btn" data-tier="exempt" data-text="tierExempt">Researcher / MD (exempt)</button>
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">30% Ruling &amp; Box 1 Net Estimate</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
+          </div>
         </div>
-      </div>
 
-      <div class="field">
-        <label for="gross" class="label" data-text="grossLabel">Gross annual salary (EUR, incl. 8% holiday pay)</label>
-        <div class="stepper">
-          <button id="grossDown" type="button" aria-label="-2500">−2,500</button>
-          <input id="gross" type="number" inputmode="numeric" min="20000" max="600000" step="500" value="85000">
-          <button id="grossUp" type="button" aria-label="+2500">+2,500</button>
-        </div>
-        <input id="grossRange" type="range" min="30000" max="300000" step="1000" value="85000" aria-label="Gross annual salary slider">
-        <small id="grossSub" class="muted num"></small>
-      </div>
-    </section>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-    <section class="card chart-card">
-      <div class="chart-head">
-        <h2 class="chart-title" data-text="compareTitle">With Ruling vs. Standard Dutch Tax</h2>
-        <div class="legend" dir="ltr">
-          <span class="leg-item"><i class="swatch swatch-with"></i><span data-text="legendWith">With ruling</span></span>
-          <span class="leg-item"><i class="swatch swatch-without"></i><span data-text="legendWithout">No ruling</span></span>
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiTaxFree">Annual Tax-Free Allowance</span>
+            <strong id="kpiTaxFreeVal" class="kpi-value">€25,500.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiAnnualNet">Annual Net Take-Home</span>
+            <strong id="kpiAnnualNetVal" class="kpi-value">€69,345.87</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiBoost">Annual Tax Boost vs. No Ruling</span>
+            <strong id="kpiBoostVal" class="kpi-value">+€13,233.48</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiMax5Yr">Max 5-Year Tax-Free Total</span>
+            <strong id="kpiMax5YrVal" class="kpi-value">€127,500.00</strong>
+          </div>
         </div>
-      </div>
 
-      <div class="compare-table" role="table" aria-label="Tax comparison">
-        <div class="cmp-row cmp-head" role="row">
-          <span role="columnheader"></span>
-          <span role="columnheader" class="accent-text" data-text="colWith">With Ruling</span>
-          <span role="columnheader" data-text="colWithout">No Ruling</span>
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Statutory 30%-Regeling &amp; 2026 Box 1 Breakdown</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowEligibility">Ruling Eligibility Status</dt><dd id="rowEligibilityVal">—</dd></div>
+            <div><dt data-text="rowNorm">2026 Taxable Salary Norm</dt><dd id="rowNormVal">—</dd></div>
+            <div><dt data-text="rowWntCap">2026 WNT Balkenendenorm Cap</dt><dd id="rowWntCapVal">—</dd></div>
+            <div><dt data-text="rowTaxFree">Annual Tax-Free Allowance</dt><dd id="rowTaxFreeVal">—</dd></div>
+            <div><dt data-text="rowTaxable">Annual Taxable Salary (Box 1)</dt><dd id="rowTaxableVal">—</dd></div>
+            <div><dt data-text="rowEffRate">Effective Tax-Free Rate</dt><dd id="rowEffRateVal">—</dd></div>
+            <div><dt data-text="rowMonthlyGross">Monthly Gross Salary</dt><dd id="rowMonthlyGrossVal">—</dd></div>
+            <div><dt data-text="rowMonthlyTaxFree">Monthly Tax-Free Allowance</dt><dd id="rowMonthlyTaxFreeVal">—</dd></div>
+            <div><dt data-text="rowMonthlyTaxable">Monthly Taxable Salary</dt><dd id="rowMonthlyTaxableVal">—</dd></div>
+            <div><dt data-text="rowBox1With">2026 Box 1 Tax (With Ruling)</dt><dd id="rowBox1WithVal">—</dd></div>
+            <div><dt data-text="rowBox1Without">2026 Box 1 Tax (No Ruling)</dt><dd id="rowBox1WithoutVal">—</dd></div>
+            <div><dt data-text="rowNetWith">Annual Net Take-Home (With Ruling)</dt><dd id="rowNetWithVal">—</dd></div>
+            <div><dt data-text="rowNetWithout">Annual Net Take-Home (No Ruling)</dt><dd id="rowNetWithoutVal">—</dd></div>
+            <div><dt data-text="rowMonthlyNet">Monthly Net Take-Home (With Ruling)</dt><dd id="rowMonthlyNetVal">—</dd></div>
+            <div><dt data-text="rowMonthlyBoost">Monthly Tax Boost vs. No Ruling</dt><dd id="rowMonthlyBoostVal">—</dd></div>
+          </dl>
         </div>
-        <div class="cmp-row" role="row">
-          <span role="rowheader" data-text="rowTaxable">Taxable Box 1</span>
-          <strong id="tblWithTaxable" class="num" dir="ltr">€0</strong>
-          <span id="tblNoTaxable" class="num muted" dir="ltr">€0</span>
-        </div>
-        <div class="cmp-row" role="row">
-          <span role="rowheader" data-text="rowBox1Tax">Box 1 Tax (after credits)</span>
-          <strong id="tblWithTax" class="num" dir="ltr">€0</strong>
-          <span id="tblNoTax" class="num muted" dir="ltr">€0</span>
-        </div>
-        <div class="cmp-row" role="row">
-          <span role="rowheader" data-text="rowEffRate">Effective Tax Rate</span>
-          <strong id="tblWithRate" class="num" dir="ltr">0%</strong>
-          <span id="tblNoRate" class="num muted" dir="ltr">0%</span>
-        </div>
-        <div class="cmp-row" role="row">
-          <span role="rowheader" data-text="rowNetAnnual">Net Take-Home / yr</span>
-          <strong id="tblWithNet" class="num accent-text" dir="ltr">€0</strong>
-          <span id="tblNoNet" class="num muted" dir="ltr">€0</span>
-        </div>
-      </div>
 
-      <div class="chart-subhead">
-        <span class="label" data-text="chartTitle">Net Take-Home Curve (€30k–€300k)</span>
-      </div>
-      <div class="svg-wrap">
-        <svg id="rulingSvg" viewBox="0 0 640 236" role="img" aria-label="Net take-home curve"></svg>
-      </div>
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard blocked — select and copy the text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
+      </section>
+    </div>
 
-      <div class="action-row">
-        <button id="shareBtn" type="button" class="btn-secondary">
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-          <span data-text="shareBtn">Share result</span>
-        </button>
-        <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset</button>
-      </div>
-      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Legal Basis (2026) &amp; Scope Limits</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/ik-kom-in-nederland-werken-30-procent-regeling-aanvragen" target="_blank" rel="noopener noreferrer">Belastingdienst — 30%-regeling 2026 Salarisnormen (€48,013 / €36,497) &amp; WNT-norm (€262,000)</a></li>
+        <li><a href="https://www.rijksoverheid.nl/" target="_blank" rel="noopener noreferrer">Rijksoverheid — Belastingplan 2025/2026 Expatregeling (30% in 2026, 27% from 2027, 5-year max)</a></li>
+      </ul>
     </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <section class="help-section">
-      <h3 data-text="rulesHeading">2025–2027 Official Constants &amp; Notes</h3>
-      <p data-text="rulesBody"></p>
-    </section>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>nl-30-ruling-2026</code> · <span id="activeVersion">v004</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="nl-30-ruling.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatic online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check for updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nl-30-ruling&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

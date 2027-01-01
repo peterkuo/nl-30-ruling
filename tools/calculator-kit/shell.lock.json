@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "nl-30-ruling",
+  "defaultLang": "en",
+  "accent": "#1f4568",
+  "accentSoft": "#e8eff6",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "b5a05a880e25e98d05adc956002cb4da92efc991876435a06becc65ecb044298",
+    "site.js": "fb91156848aad7108afadb1e0b7f63b39464c1b8350371f8b29458a429c4d106",
+    "download.js": "e8bc65822302e181d88332f4f3a59d8fae69eca080fa19e346772ff88700cb02",
+    "style.css": "7a9b1eeba63c58828b408386ddbbc449d71f659924e3d0f06b05b69d851f5955"
+  }
+}
